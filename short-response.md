@@ -20,7 +20,7 @@ A server listening means that its waiting for http requests on a port. Port bein
 In the callback passed to `http.createServer((req, res) => { ... })`, what are `req` and `res`? Give at least one example of a property or method from each, and explain what it does.
 
 **Your answer here**:
-req and res are both objects used for handling the server. req stands for request which is the message sent to the server. For example, req has a property called methods that checks for which HTTP method (GET, POST, PATCH, DELETE) is being requested and this could be used inside if statements for if you want to handle what happens when data gets created or updated with POST and PATCH. res stands for response and that handles the type of data that the client should receive. For example, res has a method called end() which takes in a body and sends it to the server for the client to see before closing the connection which can be used as a message for the host to send to the clients.
+req and res are both objects used for handling the server. req stands for request which is the message sent to the server. For example, req has a property called methods that checks for which HTTP method (GET, POST, PATCH, DELETE) is being requested and this could be used inside if statements for if you want to handle what happens when data gets created or updated with POST and PATCH. res stands for response and that handles the type of data that the client should receive. For example, res has a method called end() which takes in a body and sends the response to the client before closing the connection which can be used as a message for the host to send to the clients.
 ---
 
 ## Question 3: Routing
@@ -28,3 +28,4 @@ req and res are both objects used for handling the server. req stands for reques
 What is **routing** in the context of a server, and how do you implement it using `node:http`? Why is it important to use `return` after calling `res.end()`?
 
 **Your answer here**:
+Routing is how a server decides what response to send based on which URL and HTTP method a request comes in on, so /pokemon and /pokemon/pikachu can trigger totally different logic. With node:http, you don't get built-in routing like you would with Express, so you have to check req.url and req.method manually, usually with a bunch of if statements, to figure out which handler should run for each route. return matters after res.end() because without it, the code keeps running and can potentially hit another res.end() further down if a later condition also matches, which throws an error since you can only send one response per request. Using return stops the function right there so none of the other route checks accidentally run.
